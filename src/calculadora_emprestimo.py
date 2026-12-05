@@ -1,3 +1,4 @@
+from decimal import Decimal
 from enum import Enum
 
 
@@ -34,3 +35,11 @@ class CalculadoraEmprestimo:
             if livrosAtuais + livrosSolicitados > 10:
                 raise RegraNegocioException("Limite de livros excedido")
             return 45
+
+    def calcular_multa(self, diasAtraso, perfil):
+        if diasAtraso <= 3:
+            return Decimal("0.00")
+        elif diasAtraso <= 10:
+            return Decimal("2.50") * diasAtraso
+        else:
+            return Decimal("2.50") * 10 + Decimal("5.00") * (diasAtraso - 10)
