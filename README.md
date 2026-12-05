@@ -1,6 +1,6 @@
 # CalculadoraEmprestimo — Biblioteca Universitária
 
-![Testes e qualidade](https://github.com/annaclaraduar-alt/repositorio/actions/workflows/testes.yml/badge.svg)
+![Testes e qualidade](https://github.com/annaclaraduar-alt/trabalho-final-calculadora/actions/workflows/testes.yml/badge.svg)
 
 Trabalho Final de **Testes Automatizados**, do curso de Engenharia de Software.
 Autora: **Anna Clara Duarte Santos** · Professora: Vanessa Marques Alves da Silva Lima
