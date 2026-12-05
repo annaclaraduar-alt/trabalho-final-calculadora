@@ -4,7 +4,7 @@ Todos os testes seguem o padrão AAA: Arrange (configuração), Act (chamada), A
 """
 import pytest
 
-from calculadora_emprestimo import CalculadoraEmprestimo, Perfil
+from calculadora_emprestimo import CalculadoraEmprestimo, Perfil, RegraNegocioException
 
 
 @pytest.fixture
@@ -32,3 +32,52 @@ def test_graduacao_exatamente_no_limite_de_3_livros_e_aceito(calculadora):
     prazo = calculadora.validar_emprestimo(perfil, atuais, solicitados, pendencia)
     # Assert
     assert prazo == 15
+
+
+# ---------------------------------------------------------------------------
+# RF01 — Limites e prazos por perfil (Análise do Valor Limite)
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "perfil, atuais, solicitados, prazo_esperado",
+    [
+        (Perfil.GRADUACAO, 0, 3, 15),        # limite exato (3)
+        (Perfil.POS_GRADUACAO, 0, 1, 30),    # mínimo válido
+        (Perfil.POS_GRADUACAO, 4, 1, 30),    # limite exato (5)
+        (Perfil.PROFESSOR, 0, 1, 45),        # mínimo válido
+        (Perfil.PROFESSOR, 9, 1, 45),        # limite exato (10)
+    ],
+)
+def test_emprestimo_no_limite_do_perfil_retorna_prazo(
+    calculadora, perfil, atuais, solicitados, prazo_esperado
+):
+    # Arrange — parâmetros recebidos via parametrize
+    # Act
+    prazo = calculadora.validar_emprestimo(perfil, atuais, solicitados, False)
+    # Assert
+    assert prazo == prazo_esperado
+
+
+@pytest.mark.parametrize(
+    "perfil, atuais, solicitados",
+    [
+        (Perfil.GRADUACAO, 3, 1),        # 4 > 3
+        (Perfil.GRADUACAO, 0, 4),        # 4 > 3 (solicitação única)
+        (Perfil.POS_GRADUACAO, 5, 1),    # 6 > 5
+        (Perfil.PROFESSOR, 10, 1),       # 11 > 10
+        (Perfil.PROFESSOR, 5, 6),        # 11 > 10
+    ],
+)
+def test_emprestimo_acima_do_limite_do_perfil_e_recusado(calculadora, perfil, atuais, solicitados):
+    # Arrange — parâmetros recebidos via parametrize
+    # Act / Assert
+    with pytest.raises(RegraNegocioException):
+        calculadora.validar_emprestimo(perfil, atuais, solicitados, False)
+
+
+def test_usuario_com_pendencia_tem_emprestimo_recusado(calculadora):
+    # Arrange
+    perfil, atuais, solicitados, pendencia = Perfil.PROFESSOR, 0, 1, True
+    # Act / Assert
+    with pytest.raises(RegraNegocioException):
+        calculadora.validar_emprestimo(perfil, atuais, solicitados, pendencia)
