@@ -16,6 +16,7 @@ pytest --cov=src --cov-branch --cov-report=term-missing --cov-report=html   # co
 pylint src tests                                  # análise estática
 flake8 src tests
 radon cc src -s -a                                # complexidade ciclomática
+mypy                                              # checagem estática de tipos (modo strict)
 ```
 
 ## Estrutura

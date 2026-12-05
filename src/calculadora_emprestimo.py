@@ -28,7 +28,7 @@ class RegraPerfil:
     prazo_dias: int
 
 
-REGRAS_POR_PERFIL = {
+REGRAS_POR_PERFIL: dict[Perfil, RegraPerfil] = {
     Perfil.GRADUACAO: RegraPerfil(limite_livros=3, prazo_dias=15),
     Perfil.POS_GRADUACAO: RegraPerfil(limite_livros=5, prazo_dias=30),
     Perfil.PROFESSOR: RegraPerfil(limite_livros=10, prazo_dias=45),
@@ -42,12 +42,12 @@ TETO_MULTA = Decimal("150.00")
 MULTA_ISENTA = Decimal("0.00")
 
 
-def _validar_perfil(perfil):
+def _validar_perfil(perfil: object) -> None:
     if not isinstance(perfil, Perfil):
         raise ValueError(f"Perfil de usuário inválido: {perfil!r}")
 
 
-def _validar_inteiro(valor, minimo, descricao):
+def _validar_inteiro(valor: object, minimo: int, descricao: str) -> None:
     # bool é subclasse de int em Python, por isso é recusado explicitamente
     if isinstance(valor, bool) or not isinstance(valor, int) or valor < minimo:
         raise ValueError(f"{descricao} inválida: {valor!r}")
@@ -56,8 +56,9 @@ def _validar_inteiro(valor, minimo, descricao):
 class CalculadoraEmprestimo:
     """Valida empréstimos (RF01) e calcula multas por atraso (RF02)."""
 
-    def validar_emprestimo(self, perfil, livros_atuais, livros_solicitados,
-                           possui_pendencia):
+    def validar_emprestimo(self, perfil: Perfil, livros_atuais: int,
+                           livros_solicitados: int,
+                           possui_pendencia: bool) -> int:
         """Valida um novo empréstimo e retorna o prazo de devolução em dias.
 
         Lança ValueError para entradas inválidas e RegraNegocioException
@@ -79,7 +80,7 @@ class CalculadoraEmprestimo:
                 f"livros para {perfil.name} excedido")
         return regra.prazo_dias
 
-    def calcular_multa(self, dias_atraso, perfil):
+    def calcular_multa(self, dias_atraso: int, perfil: Perfil) -> Decimal:
         """Calcula a multa (Decimal com 2 casas) para os dias de atraso."""
         _validar_perfil(perfil)
         _validar_inteiro(dias_atraso, 0, "Quantidade de dias de atraso")
