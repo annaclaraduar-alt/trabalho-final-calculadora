@@ -37,9 +37,16 @@ class CalculadoraEmprestimo:
             return 45
 
     def calcular_multa(self, diasAtraso, perfil):
+        if perfil == None or not isinstance(perfil, Perfil):
+            raise ValueError("Perfil inválido")
+        if type(diasAtraso) != int or diasAtraso < 0:
+            raise ValueError("Quantidade de dias inválida")
         if diasAtraso <= 3:
             return Decimal("0.00")
         elif diasAtraso <= 10:
             return Decimal("2.50") * diasAtraso
         else:
-            return Decimal("2.50") * 10 + Decimal("5.00") * (diasAtraso - 10)
+            multa = Decimal("2.50") * 10 + Decimal("5.00") * (diasAtraso - 10)
+            if multa > 150:
+                multa = Decimal("150.00")
+            return multa
