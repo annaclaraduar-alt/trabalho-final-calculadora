@@ -14,6 +14,12 @@ class RegraNegocioException(Exception):
 class CalculadoraEmprestimo:
 
     def validar_emprestimo(self, perfil, livrosAtuais, livrosSolicitados, temPendencia):
+        if perfil == None or not isinstance(perfil, Perfil):
+            raise ValueError("Perfil inválido")
+        if type(livrosAtuais) != int or livrosAtuais < 0:
+            raise ValueError("Quantidade de livros atuais inválida")
+        if type(livrosSolicitados) != int or livrosSolicitados < 1:
+            raise ValueError("Quantidade de livros solicitados inválida")
         if temPendencia == True:
             raise RegraNegocioException("Usuário possui pendências")
         if perfil == Perfil.GRADUACAO:
