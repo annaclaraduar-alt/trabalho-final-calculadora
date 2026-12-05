@@ -1,0 +1,83 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3.13
+cachedir: .pytest_cache
+rootdir: ~/trabalho-final-calculadora
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, platformdirs-4.13.5, cov-7.1.0
+collecting ... collected 63 items
+
+tests/test_calculadora_emprestimo.py::test_graduacao_dentro_do_limite_retorna_prazo_de_15_dias PASSED [  1%]
+tests/test_calculadora_emprestimo.py::test_graduacao_exatamente_no_limite_de_3_livros_e_aceito PASSED [  3%]
+tests/test_calculadora_emprestimo.py::test_emprestimo_no_limite_do_perfil_retorna_prazo[Perfil.GRADUACAO-0-3-15] PASSED [  4%]
+tests/test_calculadora_emprestimo.py::test_emprestimo_no_limite_do_perfil_retorna_prazo[Perfil.POS_GRADUACAO-0-1-30] PASSED [  6%]
+tests/test_calculadora_emprestimo.py::test_emprestimo_no_limite_do_perfil_retorna_prazo[Perfil.POS_GRADUACAO-4-1-30] PASSED [  7%]
+tests/test_calculadora_emprestimo.py::test_emprestimo_no_limite_do_perfil_retorna_prazo[Perfil.PROFESSOR-0-1-45] PASSED [  9%]
+tests/test_calculadora_emprestimo.py::test_emprestimo_no_limite_do_perfil_retorna_prazo[Perfil.PROFESSOR-9-1-45] PASSED [ 11%]
+tests/test_calculadora_emprestimo.py::test_emprestimo_acima_do_limite_do_perfil_e_recusado[Perfil.GRADUACAO-3-1] PASSED [ 12%]
+tests/test_calculadora_emprestimo.py::test_emprestimo_acima_do_limite_do_perfil_e_recusado[Perfil.GRADUACAO-0-4] PASSED [ 14%]
+tests/test_calculadora_emprestimo.py::test_emprestimo_acima_do_limite_do_perfil_e_recusado[Perfil.POS_GRADUACAO-5-1] PASSED [ 15%]
+tests/test_calculadora_emprestimo.py::test_emprestimo_acima_do_limite_do_perfil_e_recusado[Perfil.PROFESSOR-10-1] PASSED [ 17%]
+tests/test_calculadora_emprestimo.py::test_emprestimo_acima_do_limite_do_perfil_e_recusado[Perfil.PROFESSOR-5-6] PASSED [ 19%]
+tests/test_calculadora_emprestimo.py::test_usuario_com_pendencia_tem_emprestimo_recusado PASSED [ 20%]
+tests/test_calculadora_emprestimo.py::test_validar_emprestimo_com_perfil_nulo_ou_desconhecido_lanca_value_error[None] PASSED [ 22%]
+tests/test_calculadora_emprestimo.py::test_validar_emprestimo_com_perfil_nulo_ou_desconhecido_lanca_value_error[ALUNO] PASSED [ 23%]
+tests/test_calculadora_emprestimo.py::test_validar_emprestimo_com_perfil_nulo_ou_desconhecido_lanca_value_error[GRADUACAO] PASSED [ 25%]
+tests/test_calculadora_emprestimo.py::test_validar_emprestimo_com_perfil_nulo_ou_desconhecido_lanca_value_error[1] PASSED [ 26%]
+tests/test_calculadora_emprestimo.py::test_quantidade_de_livros_atuais_invalida_lanca_value_error[-1] PASSED [ 28%]
+tests/test_calculadora_emprestimo.py::test_quantidade_de_livros_atuais_invalida_lanca_value_error[-10] PASSED [ 30%]
+tests/test_calculadora_emprestimo.py::test_quantidade_de_livros_atuais_invalida_lanca_value_error[1.5] PASSED [ 31%]
+tests/test_calculadora_emprestimo.py::test_quantidade_de_livros_atuais_invalida_lanca_value_error[2] PASSED [ 33%]
+tests/test_calculadora_emprestimo.py::test_quantidade_de_livros_atuais_invalida_lanca_value_error[None] PASSED [ 34%]
+tests/test_calculadora_emprestimo.py::test_quantidade_de_livros_atuais_invalida_lanca_value_error[True] PASSED [ 36%]
+tests/test_calculadora_emprestimo.py::test_quantidade_de_livros_solicitados_invalida_lanca_value_error[0] PASSED [ 38%]
+tests/test_calculadora_emprestimo.py::test_quantidade_de_livros_solicitados_invalida_lanca_value_error[-1] PASSED [ 39%]
+tests/test_calculadora_emprestimo.py::test_quantidade_de_livros_solicitados_invalida_lanca_value_error[2.0] PASSED [ 41%]
+tests/test_calculadora_emprestimo.py::test_quantidade_de_livros_solicitados_invalida_lanca_value_error[1] PASSED [ 42%]
+tests/test_calculadora_emprestimo.py::test_quantidade_de_livros_solicitados_invalida_lanca_value_error[None] PASSED [ 44%]
+tests/test_calculadora_emprestimo.py::test_quantidade_de_livros_solicitados_invalida_lanca_value_error[False] PASSED [ 46%]
+tests/test_calculadora_emprestimo.py::test_entrada_invalida_tem_prioridade_sobre_pendencia PASSED [ 47%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_por_faixa_de_atraso[0-multa_esperada0] PASSED [ 49%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_por_faixa_de_atraso[1-multa_esperada1] PASSED [ 50%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_por_faixa_de_atraso[3-multa_esperada2] PASSED [ 52%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_por_faixa_de_atraso[4-multa_esperada3] PASSED [ 53%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_por_faixa_de_atraso[7-multa_esperada4] PASSED [ 55%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_por_faixa_de_atraso[10-multa_esperada5] PASSED [ 57%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_por_faixa_de_atraso[11-multa_esperada6] PASSED [ 58%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_por_faixa_de_atraso[20-multa_esperada7] PASSED [ 60%]
+tests/test_calculadora_emprestimo.py::test_multa_independe_do_perfil[Perfil.GRADUACAO] PASSED [ 61%]
+tests/test_calculadora_emprestimo.py::test_multa_independe_do_perfil[Perfil.POS_GRADUACAO] PASSED [ 63%]
+tests/test_calculadora_emprestimo.py::test_multa_independe_do_perfil[Perfil.PROFESSOR] PASSED [ 65%]
+tests/test_calculadora_emprestimo.py::test_multa_nunca_ultrapassa_o_teto_de_150[34-multa_esperada0] PASSED [ 66%]
+tests/test_calculadora_emprestimo.py::test_multa_nunca_ultrapassa_o_teto_de_150[35-multa_esperada1] PASSED [ 68%]
+tests/test_calculadora_emprestimo.py::test_multa_nunca_ultrapassa_o_teto_de_150[36-multa_esperada2] PASSED [ 69%]
+tests/test_calculadora_emprestimo.py::test_multa_nunca_ultrapassa_o_teto_de_150[365-multa_esperada3] PASSED [ 71%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_com_dias_invalidos_lanca_value_error[-1] PASSED [ 73%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_com_dias_invalidos_lanca_value_error[-30] PASSED [ 74%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_com_dias_invalidos_lanca_value_error[2.5] PASSED [ 76%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_com_dias_invalidos_lanca_value_error[5] PASSED [ 77%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_com_dias_invalidos_lanca_value_error[None] PASSED [ 79%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_com_dias_invalidos_lanca_value_error[True] PASSED [ 80%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_com_perfil_nulo_ou_desconhecido_lanca_value_error[None] PASSED [ 82%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_com_perfil_nulo_ou_desconhecido_lanca_value_error[PROFESSOR] PASSED [ 84%]
+tests/test_calculadora_emprestimo.py::test_calcular_multa_com_perfil_nulo_ou_desconhecido_lanca_value_error[0] PASSED [ 85%]
+tests/test_calculadora_emprestimo.py::test_multa_sempre_retorna_valor_com_duas_casas_decimais[0] PASSED [ 87%]
+tests/test_calculadora_emprestimo.py::test_multa_sempre_retorna_valor_com_duas_casas_decimais[3] PASSED [ 88%]
+tests/test_calculadora_emprestimo.py::test_multa_sempre_retorna_valor_com_duas_casas_decimais[4] PASSED [ 90%]
+tests/test_calculadora_emprestimo.py::test_multa_sempre_retorna_valor_com_duas_casas_decimais[10] PASSED [ 92%]
+tests/test_calculadora_emprestimo.py::test_multa_sempre_retorna_valor_com_duas_casas_decimais[11] PASSED [ 93%]
+tests/test_calculadora_emprestimo.py::test_multa_sempre_retorna_valor_com_duas_casas_decimais[34] PASSED [ 95%]
+tests/test_calculadora_emprestimo.py::test_multa_sempre_retorna_valor_com_duas_casas_decimais[35] PASSED [ 96%]
+tests/test_calculadora_emprestimo.py::test_multa_sempre_retorna_valor_com_duas_casas_decimais[36] PASSED [ 98%]
+tests/test_calculadora_emprestimo.py::test_multa_sempre_retorna_valor_com_duas_casas_decimais[365] PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                            Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------
+src/calculadora_emprestimo.py      45      0     10      0   100%
+---------------------------------------------------------------------------
+TOTAL                              45      0     10      0   100%
+Coverage HTML written to dir htmlcov
+============================== 63 passed in 0.09s ==============================

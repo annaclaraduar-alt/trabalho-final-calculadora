@@ -1,0 +1,12 @@
+=== M2: 'Decimal("5.00") * (diasAtraso - 10)' -> 'Decimal("4.00") * (diasAtraso - 10)' ===
+-            multa = Decimal("2.50") * 10 + Decimal("5.00") * (diasAtraso - 10)
++            multa = Decimal("2.50") * 10 + Decimal("4.00") * (diasAtraso - 10)
+FAILED tests/test_calculadora_emprestimo.py::test_calcular_multa_por_faixa_de_atraso[11-multa_esperada6]
+FAILED tests/test_calculadora_emprestimo.py::test_calcular_multa_por_faixa_de_atraso[20-multa_esperada7]
+FAILED tests/test_calculadora_emprestimo.py::test_multa_independe_do_perfil[Perfil.GRADUACAO]
+FAILED tests/test_calculadora_emprestimo.py::test_multa_independe_do_perfil[Perfil.POS_GRADUACAO]
+FAILED tests/test_calculadora_emprestimo.py::test_multa_independe_do_perfil[Perfil.PROFESSOR]
+FAILED tests/test_calculadora_emprestimo.py::test_multa_nunca_ultrapassa_o_teto_de_150[34-multa_esperada0]
+FAILED tests/test_calculadora_emprestimo.py::test_multa_nunca_ultrapassa_o_teto_de_150[35-multa_esperada1]
+FAILED tests/test_calculadora_emprestimo.py::test_multa_nunca_ultrapassa_o_teto_de_150[36-multa_esperada2]
+========================= 8 failed, 46 passed in 0.06s =========================

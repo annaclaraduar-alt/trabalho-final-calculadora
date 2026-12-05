@@ -1,0 +1,5 @@
+=== M1: 'if diasAtraso <= 3:' -> 'if diasAtraso < 3:' ===
+-        if diasAtraso <= 3:
++        if diasAtraso < 3:
+FAILED tests/test_calculadora_emprestimo.py::test_calcular_multa_por_faixa_de_atraso[3-multa_esperada2]
+========================= 1 failed, 53 passed in 0.05s =========================

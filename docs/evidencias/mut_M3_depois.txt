@@ -1,0 +1,6 @@
+=== M3: 'multa = Decimal("150.00")' -> 'multa = Decimal("150")' ===
+-                multa = Decimal("150.00")
++                multa = Decimal("150")
+FAILED tests/test_calculadora_emprestimo.py::test_multa_sempre_retorna_valor_com_duas_casas_decimais[36]
+FAILED tests/test_calculadora_emprestimo.py::test_multa_sempre_retorna_valor_com_duas_casas_decimais[365]
+========================= 2 failed, 61 passed in 0.05s =========================

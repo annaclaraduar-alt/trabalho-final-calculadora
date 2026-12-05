@@ -1,16 +1,24 @@
 """Testes da CalculadoraEmprestimo — escritos ANTES do código de produção (TDD).
 
-Todos os testes seguem o padrão AAA: Arrange (configuração), Act (chamada), Assert (afirmação).
+Todos os testes seguem o padrão AAA: Arrange (configuração),
+Act (chamada) e Assert (afirmação). Os nomes dos testes descrevem o cenário,
+por isso docstrings individuais são dispensadas neste módulo.
 """
+# pylint: disable=missing-function-docstring
 from decimal import Decimal
 
 import pytest
 
-from calculadora_emprestimo import CalculadoraEmprestimo, Perfil, RegraNegocioException
+from calculadora_emprestimo import (
+    CalculadoraEmprestimo,
+    Perfil,
+    RegraNegocioException,
+)
 
 
-@pytest.fixture
-def calculadora():
+@pytest.fixture(name="calculadora")
+def fixture_calculadora():
+    """Nova instância da calculadora para cada teste."""
     return CalculadoraEmprestimo()
 
 

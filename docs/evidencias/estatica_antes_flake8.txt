@@ -1,0 +1,8 @@
+$ flake8 src tests
+src/calculadora_emprestimo.py:18:19: E711 comparison to None should be 'if cond is None:'
+src/calculadora_emprestimo.py:20:12: E721 do not compare types, for exact checks use `is` / `is not`, for instance checks use `isinstance()`
+src/calculadora_emprestimo.py:22:12: E721 do not compare types, for exact checks use `is` / `is not`, for instance checks use `isinstance()`
+src/calculadora_emprestimo.py:24:25: E712 comparison to True should be 'if cond is True:' or 'if cond:'
+src/calculadora_emprestimo.py:40:19: E711 comparison to None should be 'if cond is None:'
+src/calculadora_emprestimo.py:42:12: E721 do not compare types, for exact checks use `is` / `is not`, for instance checks use `isinstance()`
+(total: 6 apontamentos)

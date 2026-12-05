@@ -1,0 +1,13 @@
+$ radon cc src -s -a
+src/calculadora_emprestimo.py
+    M 17:4 CalculadoraEmprestimo.validar_emprestimo - C (14)
+    C 15:0 CalculadoraEmprestimo - C (12)
+    M 39:4 CalculadoraEmprestimo.calcular_multa - B (8)
+    C 5:0 Perfil - A (1)
+    C 11:0 RegraNegocioException - A (1)
+
+5 blocks (classes, functions, methods) analyzed.
+Average complexity: B (7.2)
+
+$ radon mi src -s
+src/calculadora_emprestimo.py - A (41.78)
