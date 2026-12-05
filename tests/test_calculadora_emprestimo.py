@@ -2,6 +2,8 @@
 
 Todos os testes seguem o padrão AAA: Arrange (configuração), Act (chamada), Assert (afirmação).
 """
+from decimal import Decimal
+
 import pytest
 
 from calculadora_emprestimo import CalculadoraEmprestimo, Perfil, RegraNegocioException
@@ -119,3 +121,39 @@ def test_entrada_invalida_tem_prioridade_sobre_pendencia(calculadora):
     # Act / Assert
     with pytest.raises(ValueError):
         calculadora.validar_emprestimo(perfil, atuais, solicitados, pendencia)
+
+
+# ---------------------------------------------------------------------------
+# RF02 — Cálculo de multa por faixa de atraso (BVA: 0, 3, 4, 10, 11)
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "dias, multa_esperada",
+    [
+        (0, Decimal("0.00")),     # fronteira inferior da isenção
+        (1, Decimal("0.00")),
+        (3, Decimal("0.00")),     # último dia de tolerância
+        (4, Decimal("10.00")),    # primeiro dia cobrado: 4 x 2,50
+        (7, Decimal("17.50")),    # valor típico da faixa 4-10
+        (10, Decimal("25.00")),   # último dia da 1ª faixa: 10 x 2,50
+        (11, Decimal("30.00")),   # 25,00 + 1 x 5,00
+        (20, Decimal("75.00")),   # 25,00 + 10 x 5,00
+    ],
+)
+def test_calcular_multa_por_faixa_de_atraso(calculadora, dias, multa_esperada):
+    # Arrange
+    perfil = Perfil.GRADUACAO
+    # Act
+    multa = calculadora.calcular_multa(dias, perfil)
+    # Assert
+    assert multa == multa_esperada
+
+
+@pytest.mark.parametrize("perfil", list(Perfil))
+def test_multa_independe_do_perfil(calculadora, perfil):
+    # Arrange
+    dias = 11
+    # Act
+    multa = calculadora.calcular_multa(dias, perfil)
+    # Assert
+    assert multa == Decimal("30.00")
