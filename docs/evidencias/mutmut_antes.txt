@@ -1,0 +1,37 @@
+$ mutmut run   (antes dos testes CT64-CT69)
+⠸ 68/68  🎉 60 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+
+$ mutmut results
+    calculadora_emprestimo.xǁCalculadoraEmprestimoǁvalidar_emprestimo__mutmut_9: survived
+    calculadora_emprestimo.xǁCalculadoraEmprestimoǁvalidar_emprestimo__mutmut_10: survived
+    calculadora_emprestimo.xǁCalculadoraEmprestimoǁvalidar_emprestimo__mutmut_19: survived
+    calculadora_emprestimo.xǁCalculadoraEmprestimoǁvalidar_emprestimo__mutmut_20: survived
+    calculadora_emprestimo.xǁCalculadoraEmprestimoǁvalidar_emprestimo__mutmut_23: survived
+    calculadora_emprestimo.xǁCalculadoraEmprestimoǁvalidar_emprestimo__mutmut_24: survived
+    calculadora_emprestimo.xǁCalculadoraEmprestimoǁcalcular_multa__mutmut_9: survived
+    calculadora_emprestimo.xǁCalculadoraEmprestimoǁcalcular_multa__mutmut_10: survived
+
+$ mutmut show calculadora_emprestimo.xǁCalculadoraEmprestimoǁvalidar_emprestimo__mutmut_9
+-    _validar_inteiro(livros_atuais, 0, "Quantidade de livros atuais")
++    _validar_inteiro(livros_atuais, 0, "XXQuantidade de livros atuaisXX")
+$ mutmut show calculadora_emprestimo.xǁCalculadoraEmprestimoǁvalidar_emprestimo__mutmut_10
+-    _validar_inteiro(livros_atuais, 0, "Quantidade de livros atuais")
++    _validar_inteiro(livros_atuais, 0, "quantidade de livros atuais")
+$ mutmut show calculadora_emprestimo.xǁCalculadoraEmprestimoǁvalidar_emprestimo__mutmut_19
+-                     "Quantidade de livros solicitados")
++                     "XXQuantidade de livros solicitadosXX")
+$ mutmut show calculadora_emprestimo.xǁCalculadoraEmprestimoǁvalidar_emprestimo__mutmut_20
+-                     "Quantidade de livros solicitados")
++                     "quantidade de livros solicitados")
+$ mutmut show calculadora_emprestimo.xǁCalculadoraEmprestimoǁvalidar_emprestimo__mutmut_23
+-            "Empréstimo recusado: usuário possui multa ou livro em atraso")
++            "XXEmpréstimo recusado: usuário possui multa ou livro em atrasoXX")
+$ mutmut show calculadora_emprestimo.xǁCalculadoraEmprestimoǁvalidar_emprestimo__mutmut_24
+-            "Empréstimo recusado: usuário possui multa ou livro em atraso")
++            "empréstimo recusado: usuário possui multa ou livro em atraso")
+$ mutmut show calculadora_emprestimo.xǁCalculadoraEmprestimoǁcalcular_multa__mutmut_9
+-    _validar_inteiro(dias_atraso, 0, "Quantidade de dias de atraso")
++    _validar_inteiro(dias_atraso, 0, "XXQuantidade de dias de atrasoXX")
+$ mutmut show calculadora_emprestimo.xǁCalculadoraEmprestimoǁcalcular_multa__mutmut_10
+-    _validar_inteiro(dias_atraso, 0, "Quantidade de dias de atraso")
++    _validar_inteiro(dias_atraso, 0, "quantidade de dias de atraso")

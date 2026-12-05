@@ -292,3 +292,40 @@ def test_multa_sempre_retorna_valor_com_duas_casas_decimais(calculadora, dias):
     # Assert
     assert isinstance(multa, Decimal)
     assert multa.as_tuple().exponent == -2
+
+
+# Testes complementares criados após a mutação automática (mutmut): os 8
+# mutantes sobreviventes alteravam apenas o texto das mensagens de erro.
+# A mensagem é a parte da regra que o usuário vê, então passa a ser verificada.
+@pytest.mark.parametrize(
+    "chamada, excecao, mensagem",
+    [
+        pytest.param(lambda c: c.validar_emprestimo(Perfil.GRADUACAO, -1, 1, False),
+                     ValueError, "Quantidade de livros atuais inválida: -1",
+                     id="CT64-msg-livros-atuais"),
+        pytest.param(lambda c: c.validar_emprestimo(Perfil.GRADUACAO, 0, 0, False),
+                     ValueError, "Quantidade de livros solicitados inválida: 0",
+                     id="CT65-msg-livros-solicitados"),
+        pytest.param(lambda c: c.validar_emprestimo(Perfil.GRADUACAO, 0, 1, True),
+                     RegraNegocioException,
+                     "Empréstimo recusado: usuário possui multa ou livro em atraso",
+                     id="CT66-msg-pendencia"),
+        pytest.param(lambda c: c.calcular_multa(-1, Perfil.GRADUACAO),
+                     ValueError, "Quantidade de dias de atraso inválida: -1",
+                     id="CT67-msg-dias"),
+        pytest.param(lambda c: c.validar_emprestimo(Perfil.GRADUACAO, 3, 1, False),
+                     RegraNegocioException,
+                     "Empréstimo recusado: limite de 3 livros para GRADUACAO excedido",
+                     id="CT68-msg-limite"),
+        pytest.param(lambda c: c.calcular_multa(5, None),
+                     ValueError, "Perfil de usuário inválido: None",
+                     id="CT69-msg-perfil"),
+    ],
+)
+def test_mensagem_de_erro_exata(calculadora, chamada, excecao, mensagem):
+    # Arrange — chamada inválida recebida via parametrize
+    # Act
+    with pytest.raises(excecao) as erro:
+        chamada(calculadora)
+    # Assert
+    assert str(erro.value) == mensagem
