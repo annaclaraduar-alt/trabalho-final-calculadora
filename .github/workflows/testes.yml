@@ -1,0 +1,22 @@
+name: Testes e qualidade
+
+on: [push, pull_request]
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+      - name: Testes + cobertura (falha se ramos < 90%)
+        run: pytest --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=90
+      - name: Análise estática
+        run: |
+          pylint src tests
+          flake8 src tests
+          mypy
+          radon cc src -s -a
