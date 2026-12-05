@@ -157,3 +157,48 @@ def test_multa_independe_do_perfil(calculadora, perfil):
     multa = calculadora.calcular_multa(dias, perfil)
     # Assert
     assert multa == Decimal("30.00")
+
+
+# ---------------------------------------------------------------------------
+# RF02 — Teto máximo de R$150,00
+# 25,00 + 5,00 x (d - 10) = 150,00  =>  d = 35 (ponto exato em que a multa atinge o teto)
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "dias, multa_esperada",
+    [
+        (34, Decimal("145.00")),   # imediatamente abaixo do teto
+        (35, Decimal("150.00")),   # ponto exato do teto
+        (36, Decimal("150.00")),   # seria 155,00 -> limitado
+        (365, Decimal("150.00")),  # atraso muito grande
+    ],
+)
+def test_multa_nunca_ultrapassa_o_teto_de_150(calculadora, dias, multa_esperada):
+    # Arrange
+    perfil = Perfil.PROFESSOR
+    # Act
+    multa = calculadora.calcular_multa(dias, perfil)
+    # Assert
+    assert multa == multa_esperada
+
+
+# ---------------------------------------------------------------------------
+# RF02 — Entradas inválidas
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("dias", [-1, -30, 2.5, "5", None, True])
+def test_calcular_multa_com_dias_invalidos_lanca_value_error(calculadora, dias):
+    # Arrange — dias inválidos recebidos via parametrize
+    # Act / Assert
+    with pytest.raises(ValueError):
+        calculadora.calcular_multa(dias, Perfil.GRADUACAO)
+
+
+@pytest.mark.parametrize("perfil_invalido", [None, "PROFESSOR", 0])
+def test_calcular_multa_com_perfil_nulo_ou_desconhecido_lanca_value_error(
+    calculadora, perfil_invalido
+):
+    # Arrange — perfil inválido recebido via parametrize
+    # Act / Assert
+    with pytest.raises(ValueError):
+        calculadora.calcular_multa(5, perfil_invalido)
