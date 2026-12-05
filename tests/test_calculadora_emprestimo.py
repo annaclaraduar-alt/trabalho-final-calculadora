@@ -202,3 +202,19 @@ def test_calcular_multa_com_perfil_nulo_ou_desconhecido_lanca_value_error(
     # Act / Assert
     with pytest.raises(ValueError):
         calculadora.calcular_multa(5, perfil_invalido)
+
+
+# ---------------------------------------------------------------------------
+# Teste complementar criado após a Análise de Mutantes (mutante M3 sobreviveu):
+# o valor monetário deve sempre ter exatamente 2 casas decimais (centavos).
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("dias", [0, 3, 4, 10, 11, 34, 35, 36, 365])
+def test_multa_sempre_retorna_valor_com_duas_casas_decimais(calculadora, dias):
+    # Arrange
+    perfil = Perfil.GRADUACAO
+    # Act
+    multa = calculadora.calcular_multa(dias, perfil)
+    # Assert
+    assert isinstance(multa, Decimal)
+    assert multa.as_tuple().exponent == -2
