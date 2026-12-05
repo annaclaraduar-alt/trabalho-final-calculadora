@@ -17,3 +17,11 @@ pylint src tests                                  # análise estática
 flake8 src tests
 radon cc src -s -a                                # complexidade ciclomática
 ```
+
+## Estrutura
+
+- `src/calculadora_emprestimo.py` — código de produção (RF01 e RF02)
+- `tests/test_calculadora_emprestimo.py` — 63 testes (padrão AAA)
+- `docs/MUTACAO.md` — análise dos 3 mutantes
+- `docs/evidencias/` — saídas de pytest, cobertura, mutantes e análise estática (antes x depois)
+- `docs/Relatorio_Tecnico.pdf` — relatório técnico
