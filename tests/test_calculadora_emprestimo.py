@@ -81,3 +81,41 @@ def test_usuario_com_pendencia_tem_emprestimo_recusado(calculadora):
     # Act / Assert
     with pytest.raises(RegraNegocioException):
         calculadora.validar_emprestimo(perfil, atuais, solicitados, pendencia)
+
+
+# ---------------------------------------------------------------------------
+# RF01 — Entradas inválidas (classes inválidas da Partição de Equivalência)
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("perfil_invalido", [None, "ALUNO", "GRADUACAO", 1])
+def test_validar_emprestimo_com_perfil_nulo_ou_desconhecido_lanca_value_error(
+    calculadora, perfil_invalido
+):
+    # Arrange — perfil inválido recebido via parametrize
+    # Act / Assert
+    with pytest.raises(ValueError):
+        calculadora.validar_emprestimo(perfil_invalido, 0, 1, False)
+
+
+@pytest.mark.parametrize("atuais", [-1, -10, 1.5, "2", None, True])
+def test_quantidade_de_livros_atuais_invalida_lanca_value_error(calculadora, atuais):
+    # Arrange — quantidade inválida recebida via parametrize
+    # Act / Assert
+    with pytest.raises(ValueError):
+        calculadora.validar_emprestimo(Perfil.GRADUACAO, atuais, 1, False)
+
+
+@pytest.mark.parametrize("solicitados", [0, -1, 2.0, "1", None, False])
+def test_quantidade_de_livros_solicitados_invalida_lanca_value_error(calculadora, solicitados):
+    # Arrange — quantidade inválida recebida via parametrize
+    # Act / Assert
+    with pytest.raises(ValueError):
+        calculadora.validar_emprestimo(Perfil.GRADUACAO, 0, solicitados, False)
+
+
+def test_entrada_invalida_tem_prioridade_sobre_pendencia(calculadora):
+    # Arrange
+    perfil, atuais, solicitados, pendencia = None, 0, 1, True
+    # Act / Assert
+    with pytest.raises(ValueError):
+        calculadora.validar_emprestimo(perfil, atuais, solicitados, pendencia)
