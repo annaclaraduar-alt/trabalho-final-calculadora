@@ -1,0 +1,4 @@
+$ mypy --strict src   (versão antes da refatoração)
+src/calculadora_emprestimo.py:17: error: Function is missing a type annotation  [no-untyped-def]
+src/calculadora_emprestimo.py:39: error: Function is missing a type annotation  [no-untyped-def]
+Found 2 errors in 1 file (checked 1 source file)
